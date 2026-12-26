@@ -1,0 +1,29 @@
+{
+ "runs": [
+  {
+   "run": 1,
+   "model": "gpt-6.3-astra",
+   "effort": "high",
+   "bytes": 49754,
+   "lines": 1232,
+   "minutes": 18.3,
+   "drawings": 26,
+   "psnr": 17.58
+  },
+  {
+   "run": 2,
+   "model": "gpt-6.3-astra",
+   "effort": "high",
+   "bytes": 42916,
+   "lines": 1005,
+   "minutes": 17.5,
+   "drawings": 23,
+   "psnr": 17.3
+  }
+ ],
+ "jpeg": {
+  "quality": 29,
+  "bytes": 49205,
+  "psnr": 34.66
+ }
+}

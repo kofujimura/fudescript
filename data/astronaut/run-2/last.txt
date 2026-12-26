@@ -1,0 +1,5 @@
+Completed the portrait in [picture.js](./picture.js) after 23 visual comparison rounds. The program is 42,916 bytes, under the 50 KB limit.
+
+[View the rendered portrait](./picture.png)
+
+The likeness, lighting and composition are close. The hair remains more stylized, the suit folds sharper, and the background shuttle more defined than in the photograph.

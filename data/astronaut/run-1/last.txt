@@ -1,0 +1,7 @@
+Completed the portrait in [picture.js](picture.js) after 26 rounds of rendering and visual comparison.
+
+- [Rendered portrait](picture.png) — 1000 × 1000
+- [Side-by-side comparison](look.png)
+- Program size — 49,754 bytes, within the 50 KB limit.
+
+The main remaining differences are smoother skin, slightly different eyes and smile, more stylized hair, and sharper fabric folds and helmet reflections than in the photograph.

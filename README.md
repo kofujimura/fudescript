@@ -13,6 +13,8 @@ This repository holds the language, the library, and the paper *FudeScript: A Dr
 | `browser/`, `npm/` | What builds and checks the library, and the library as published on npm |
 | `test/` | Tests of the language and the library |
 | `paper/` | Manuscript, figures and tables, and the scripts that make them |
+| `paper/photograph/` | Instructions and tools for the photograph redrawn by looking |
+| `data/astronaut/` | That photograph (NASA, public domain), the two drawings with every earlier version of their code, and the records |
 | `data/pictures/` | The 23 pictures of the size comparison with their programs, and the images of the figures |
 
 Comments in the source are partly in Japanese.

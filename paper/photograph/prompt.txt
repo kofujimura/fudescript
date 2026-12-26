@@ -1,0 +1,13 @@
+Draw photo.png again as a FudeScript program, as close to a photograph as you can. It is the official NASA portrait of the astronaut Eileen Collins (public domain).
+
+Read guide.md for the language. Write the program in picture.js (at most 50 KB). `node render.cjs` draws it to picture.png (1000x1000, the same size as photo.png). `python3 look.py x y size` puts the same square of the photo and of your picture side by side, enlarged with rulers, in look.png. Look at images with your image viewing tool.
+
+Work by looking, as a painter does:
+- Study the photo as a whole and enlarged, part by part, and write the shapes, light and colors yourself.
+- Do not let a program read the photo: no sampling of its pixels or colors, no tracing, edge detection, vectorizing, compression, optimization or error measures against it. look.py is the only program that may open photo.png.
+- Do not put image data in picture.js. It must be a drawing that a person can read and change: named parts, shapes, brushes.
+- Use only this folder, and no network.
+
+Aim for the likeness of the face, the way light falls, soft shading of skin, strands of hair, folds of cloth, and reflections. Brushes you define, many soft translucent layers, and marks placed by code can give fine texture in few bytes. The face matters most.
+
+Take the time you need. Compare, revise and compare again, many times (at least 15 rounds), and go on while you can still see something to improve. Keep the best version in picture.js at the end, and say briefly what is still different from the photo.

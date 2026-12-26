@@ -25,6 +25,8 @@ num |= {'PngMin': f"{min(x['png']/x['code'] for x in Z):.0f}", 'PngMax': f"{max(
 chrome = load(f'{S}/redraw-chrome.json')['pictures']; import gzip; page = open('npm/fude.min.js', 'rb').read(); assert len(chrome) == len(Z) == len(again) and max(x['largest'] for x in chrome) <= 1
 ratio = lambda k, g: f"{st.median(x[k]/x['code'] for x in Z if x['group'] == g):.0f}"
 num |= {'ChromeSame': sum(x['same'] for x in chrome), 'ChromeN': len(chrome), 'ChromePixels': sum(x['pixels'] for x in chrome), 'PageKB': f'{len(page)/1000:.0f}', 'PageGz': f'{len(gzip.compress(page, 9))/1000:.0f}', 'PngOwn': ratio('png', 'rehearsal'), 'PngRated': ratio('png', 'rated'), 'JpgRated': ratio('jpg', 'rated'), 'WebpRated': ratio('webp', 'rated'), 'WebpllRated': ratio('webpll', 'rated')}
+photo = load('data/astronaut/result.json'); num |= {f'Photo{k}{n}': v for r, n in zip(photo['runs'], ('A', 'B')) for k, v in {'KB': f"{r['bytes']/1000:.0f}", 'Rounds': r['drawings'], 'Min': f"{r['minutes']:.0f}", 'Psnr': f"{r['psnr']:.1f}"}.items()}; num |= {'PhotoJpegKB': f"{photo['jpeg']['bytes']/1000:.0f}", 'PhotoJpegPsnr': f"{photo['jpeg']['psnr']:.1f}"}
+import io; b = io.BytesIO(); Image.open('data/astronaut/photo.png').convert('RGB').save(b, 'JPEG', quality=90); num['PhotoFileKB'] = f'{len(b.getvalue())/1000:.0f}'  # the same setting as in the table
 open(f'{T}/numbers.tex', 'w').write(''.join(f'\\newcommand{{\\n{k}}}{{{v}}}\n' for k, v in num.items()))
 
 # figures
@@ -37,4 +39,7 @@ def shown(label): r = load(R + label + '/result.json'); return R + label + '/' +
 sheet([shown(x) for x in ('1-opus-2', '1-opus-1', '2-opus-2', '2-opus-1', '3-opus-2', '3-opus-1')], 3, 'paper/figures/answers.jpg')
 sheet([f + '.png' for _, _, f in rated[2:]], 4, 'paper/figures/rated.jpg', w=800)  # the first two are left out for space, and the paper says so
 sheet([x for t in TN for x in (f'{S}/import/{t}-target.png', f'{S}/import/{t}-one.png', made(f'words-{t}-1')[2] + '.png', made(f'words-{t}-2')[2] + '.png')], 4, 'paper/figures/words.jpg', w=500)
+A = 'data/astronaut/'; three = [Image.open(p).convert('RGB') for p in (A + 'photo.png', A + 'run-1/picture.png', A + 'run-2/picture.png')]; W = Image.new('RGB', (2132, 1432), 'white')
+for i, im in enumerate(three): W.paste(im.resize((700, 700), Image.LANCZOS), (i * 716, 0)); W.paste(im.crop((275, 20, 625, 370)).resize((700, 700), Image.LANCZOS), (i * 716, 716))
+W.save('paper/figures/photo.jpg', quality=90)
 print(num)
