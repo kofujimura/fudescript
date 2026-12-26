@@ -1,0 +1,15 @@
+{
+  "name": "fudescript",
+  "version": "0.1.0",
+  "description": "A drawing language for AI agents with programmable and shareable brushes",
+  "keywords": ["drawing", "brush", "language", "ai-agents", "generative-art", "canvas"],
+  "license": "MIT",
+  "author": "Ko Fujimura",
+  "homepage": "https://github.com/kofujimura/fudescript",
+  "repository": { "type": "git", "url": "git+https://github.com/kofujimura/fudescript.git", "directory": "npm" },
+  "main": "fude.js",
+  "browser": "fude.min.js",
+  "unpkg": "fude.min.js",
+  "jsdelivr": "fude.min.js",
+  "files": ["fude.js", "fude.min.js", "LICENSE", "THIRD-PARTY-LICENSES", "README.md"]
+}

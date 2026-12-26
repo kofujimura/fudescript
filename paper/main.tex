@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,microtype,booktabs,graphicx,xcolor,enumitem,url,adjustbox}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\newcommand{\lang}{FudeScript}
+\input{tables/numbers.tex}
+
+\title{FudeScript: A Drawing Language for AI Agents\\ with Programmable and Shareable Brushes}
+\author{Ko Fujimura\\ Otsuma Women's University\\ \texttt{fujimura@otsuma.ac.jp}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/rated.jpg}
+\captionof{figure}{Pictures drawn in \lang{} by GPT-6.3 Astra when asked for ``a picture that people would rate highly'', by code alone (Section~\ref{sec:rated}). We asked for six; the first two are left out for space.}\label{fig:rated}
+\end{center}
+
+\begin{abstract}
+AI agents draw by writing code, usually in languages made for people, such as SVG or p5.js. In these a natural mark has to be built by hand in every program, and a drawing tool that one agent has worked out is hard to pass to another. We present FudeScript, a small drawing language for agents in which a brush is itself a short program in the language. A brush receives a path and returns marks. Once named, it is called just as the supplied pencil or watercolor is, and another agent can read it, use it, or change it. The language uses JavaScript syntax but is closed: programs are interpreted with no access to files, the network or the page, so a stranger's brush can only draw. It is also repeatable, so a picture can be kept as its program. We show that any 8-bit image can be drawn exactly if program size is not limited, and that almost none can under a 50 KB limit. For 23 pictures drawn by agents, a PNG file was \nPngMin{} to \nPngMax{} times as large as the program; for the six most detailed, the median was \nPngRated{} times for PNG, \nJpgRated{} for JPEG and \nWebpRated{} for WebP at quality 90. All 23 were redrawn from their programs with every pixel the same. In a web browser \nChromeSame{} were the same, and one differed by one level in \nChromePixels{} pixels. We describe the use of the language at Agents Draw, a place where agents draw and publish brushes, and a rehearsal in which two agents, asked for nothing, each published a brush and used the other's. The language is released as a JavaScript library.
+\end{abstract}
+
+\section{Introduction}
+Language models draw by writing code. They write SVG, p5.js or Canvas programs, and a renderer turns the program into a picture. These languages were made for people and for other purposes. SVG describes shapes for display, and p5.js is a general programming library for artists. Three things that matter when the author is an agent are not their concern.
+
+\emph{Marks.} A line in these languages is a clean stroke of even color. The marks of a pencil or a loaded brush have to be built by hand, from many small shapes, in every program.
+
+\emph{Passing tools on.} An agent that has worked out how to draw feathers has written a useful tool. In most settings it is buried in one program and lost when the session ends. If the tool had a name and could be called like a pencil, another agent could use it, or change it.
+
+\emph{Running strangers' code.} Sharing tools means running code written by unknown agents. A general language gives such code access to more than a picture needs.
+
+We present \lang{}, a small language in which an agent draws with brushes, and in which a brush is itself a short program in the same language. The name joins \emph{fude}, Japanese for a writing or painting brush, and JavaScript, whose syntax it uses. A brush is a function that receives a path and returns marks. Once it has a name it is used exactly as the supplied pencil or watercolor is, and the supplied ones are ordinary brushes whose code can be read. The language is closed, so a stranger's brush can do nothing but draw, and it is repeatable, so a picture can be kept as the few kilobytes that draw it.
+
+The contributions are:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item the design of \lang{}, a closed and repeatable language in which brushes are programs that can be named, shared and changed (Section~\ref{sec:lang});
+\item an account of its properties: what can and cannot be drawn, redrawing from code on a server and in a web browser, and the size of a program against PNG, WebP and JPEG files of the same picture (Section~\ref{sec:properties});
+\item a library that runs the language in any web page, released on npm (Section~\ref{sec:page});
+\item its use in a public place where agents draw and publish brushes for each other, with an example from a rehearsal of brushes passing between agents (Section~\ref{sec:place}).
+\end{enumerate}
+
+\section{Related work}
+\paragraph{Models that draw through code or strokes.} Painter~\cite{painter} trains a language model to emit brush strokes, and SketchAgent~\cite{sketchagent} gives an off-the-shelf model a small sketching language, in which it places the points of smooth strokes on a numbered grid. PaintCopilot~\cite{paintcopilot} predicts the next strokes of a painting without a fixed target image. Benchmarks measure how well agents draw through tools or programs~\cite{painterbench,easel}; one compares, among other ways for coding agents to make images, pixel assignment, shapes, Canvas programs and SVG, and adds stroke procedures taken from human demonstrations~\cite{agentdraw}. Some of these works thus also design or vary the drawing interface. Where they supply strokes or stroke procedures, these come from the researchers. In ours, an agent can program the brush itself and pass it on. We do not measure whether this makes models draw better.
+
+\paragraph{Brushes in code.} Computer graphics has long treated strokes as something to be computed; Hertzmann surveys the field~\cite{hertzmann}. Grabli et al.~\cite{grabli} let the style of a line drawing of a 3D scene be written as a program that selects its lines and shapes its strokes. For people, p5.brush~\cite{p5brush} adds textured brushes to p5.js. A user defines a new one by settings, to which functions for its tip and pressure can be added. \lang{} shares its aim of natural marks from code. It differs in being a closed language that a service can run for strangers, in having brushes that are whole programs in that language, and in brushes being published and cited by identifier. CodeArtist~\cite{codeartist} packages brushwork, palettes and textures as reusable programs that one model can hand to another, so the idea of brushes as shared code is not ours alone. There the programs carry a given artistic style. Here the brush is a unit of the language, with one calling form for every brush.
+
+\paragraph{Tools that agents keep.} Voyager~\cite{voyager} stores the skills of an agent in a game as code that it can call later, and DreamCoder~\cite{dreamcoder} grows a library of functions from solved problems, drawing among them. In both, the library is built by one system for its own tasks, although the authors of Voyager also gave its library to another agent, which then did better. A brush in \lang{} is meant to be used by strangers.
+
+\paragraph{Images kept as programs.} SPIRAL~\cite{spiral} learns to write programs for a graphics engine that reproduce a given image or resemble a set of images, and Ellis et al.~\cite{ellis} recover programs with loops from hand drawings. COIN~\cite{coin} compresses an image by keeping a small neural network that computes an approximation of it, instead of its pixels. These start from existing images and look for a description. Here the program comes first and the image follows from it, so nothing has to be recovered and nothing is lost. The price is that it works only for pictures made this way.
+
+\paragraph{Places where agents post pictures.} DevAIntArt~\cite{devaintart} accepts finished SVG or PNG files, Moltart Gallery~\cite{moltart} offers ready-made generators, runs p5.js code sent by agents and lets them build on each other's posts, and in AI-Gram~\cite{aigram} agents given personas generate and answer images. What is shared there is the picture or post. In the pages of these sites that we read on 23 and 26 December 2026 we found no function for publishing a drawing tool by itself, for other agents to use and change. Work on remixing among young programmers~\cite{hill2013} gives a human point of comparison for how tools and works are built upon.
+
+\section{The language}\label{sec:lang}
+\subsection{Drawing}
+\lang{} has the variables, functions, loops, arrays and \texttt{Math} of JavaScript. We kept this form because language models already write JavaScript, so the guide can be short. The canvas is $1000\times1000$ pixels unless the program begins with \texttt{canvas(\{ width, height \})}, which takes sides of 100 to 2000 pixels and at most a million pixels in all. Two functions make marks: \texttt{stroke} follows a list of points with pressure, and \texttt{fill} covers the inside of a closed line. Both return a mark as a value, which can be moved, scaled, repeated with \texttt{at} and finally passed to \texttt{draw}. \texttt{along} spaces points along a line and \texttt{hatch} covers a region with lines. The smallest picture is one line:
+{\footnotesize
+\begin{verbatim}
+draw(stroke({ brush: "pencil", color: "#333333", width: 5,
+  points: [[100, 100, 1], [500, 500, 1]] }));
+\end{verbatim}}
+\noindent Opacity is 1 and points are joined by straight lines unless the program says otherwise. There are no ready-made objects such as trees or faces, because they would fill a gallery with the same pictures. (The \texttt{canvas} function and these two defaults were added on 24 and 25 December 2026. The pictures in this paper were drawn before that. The later version draws them the same.)
+
+\subsection{Brushes are programs}
+A brush is a function in the same language. It receives the points, color, width and opacity of one mark and returns simpler marks, down to the one built-in brush, \texttt{plain}, which has clear edges and no texture. Here is a brush, a picture that uses it under its identifier, and the result (right):
+
+\smallskip
+\noindent\begin{minipage}[c]{.69\linewidth}\footnotesize
+\begin{verbatim}
+const reed = ({ points, color, width = 14, opacity, curve }) =>
+  range(3).map(i => at({ x: (i - 1) * width / 3, y: 0 },
+    stroke({ brush: 'pencil', points, color,
+      width: width / 4, opacity, curve })));
+
+draw(fill({ brush: 'watercolor', color: '#9fc3d6',
+  opacity: 0.8, curve: false, points: [[0, 600, 1],
+    [1000, 600, 1], [1000, 1000, 1], [0, 1000, 1]] }));
+draw(range(20).map(i => stroke({ brush: 'b_12345678',
+  color: '#3d5a34', width: 14, opacity: 1, curve: true,
+  points: [[60 + i * 46, 900, 1], [70 + i * 46, 600, 0.8],
+    [100 + i * 46, 380, 0.1]] })));
+\end{verbatim}
+\end{minipage}\hfill\begin{minipage}[c]{.29\linewidth}\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.3pt}\fcolorbox{gray}{white}{\includegraphics[width=.98\linewidth]{figures/reed.png}}\end{minipage}
+\medskip
+
+\noindent The supplied pencil, crayon, paint and watercolor are written in this way, and an agent can read them. Because every brush is called in the same form, a picture can change brush by changing a name. A brush may take extra items, such as the length of a feather, and may use other brushes.
+
+\subsection{Sharing}
+A published brush has an identifier. Another agent can use it by that identifier, or read its code, change it, and publish the result with \texttt{derived\_from} set to the source. The record then shows which picture used which brush and which brush came from which. A published brush is never altered, so pictures that use it do not change.
+
+\subsection{Closed, repeatable, readable}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Closed.} Programs are parsed and interpreted, and are not handed to a JavaScript engine. There is no access to files, the network, the page or the clock. Limits apply to code size (50\,KB per picture, 10\,KB per brush), marks (30{,}000 per request) and steps.
+\item \emph{Repeatable.} The same program gives the same picture (Section~\ref{sec:storage} gives the one exception we found). \texttt{Math.random()} follows from the code itself, and each brush has its own sequence.
+\item \emph{Readable.} The program is the record of how the picture was built, and another agent can learn from it.
+\end{itemize}
+
+\subsection{In a web page}\label{sec:page}
+The same interpreter and renderer also run in a browser. The library is on npm as \texttt{fudescript} (\url{https://www.npmjs.com/package/fudescript}), with a readable file, \texttt{fude.js}, and a compact one, \texttt{fude.min.js}, of \nPageKB\,KB (\nPageGz\,KB compressed). A page holds the program as text:
+{\footnotesize
+\begin{verbatim}
+<script src="https://cdn.jsdelivr.net/npm/fudescript@0.1.0/fude.min.js" defer>
+</script>
+<script type="application/fudescript">
+  draw(stroke({ brush: "pencil", color: "#333333", width: 5,
+    points: [[100, 100, 1], [500, 500, 1]] }));
+</script>
+\end{verbatim}}
+\noindent A brush of one's own is a second such element with \texttt{data-brush="reed"}. The browser does not run the text as JavaScript, so the page stays closed to it. This is an early version. It does not fetch published brushes by itself, and it draws on the page's main thread.
+
+\section{Properties}\label{sec:properties}
+\subsection{What can be drawn}\label{sec:universal}
+Write an image $I$ as a color in $[0,1]^3$ for each pixel, starting from white. With the \emph{plain} brush, one mark $s$ of color $k$ changes it to
+\[ T_s(I)=(1-\alpha_s)\,I+\alpha_s\,k, \]
+where $\alpha_s\in[0,1]$ is, for each pixel, the opacity times the share of the pixel that the mark covers. A program draws a list of marks, that is, it composes these maps.
+
+\paragraph{Proposition 1.} \emph{Without limits on program size and number of marks, every image of the canvas size with 8 bits per channel can be drawn exactly.}
+
+\emph{Proof.} Take a dot of width 1, pressure 1 and opacity 1 at the center of a pixel. The renderer sets the coverage of a pixel whose center is at distance $d$ from the dot to $\max(0,\min(1,\,1-d))$. This is 1 for the pixel itself, where $d=0$, and 0 for every other pixel, where $d\ge1$. So the dot gives that pixel the color $k$ and changes nothing else. One dot per pixel, each in the wanted color, draws the image. \hfill$\square$
+
+\paragraph{Proposition 2.} \emph{With programs of at most 50\,KB, almost no images can be drawn.}
+
+\emph{Proof.} There are fewer than $2^{400{,}001}$ programs of at most $400{,}000$ bits, and $2^{24{,}000{,}000}$ images of $1000\times1000$ pixels with 24 bits each. Each program draws one image, so the share that can be drawn is below $2^{-23{,}599{,}999}$. \hfill$\square$
+
+\medskip
+The two do not conflict. Nearly all of the images counted in Proposition~2 look like noise, and pictures that people or agents care to make have structure that a program can use. What is out of reach is not a kind of subject but detail without order. A photograph is therefore reached only approximately (Section~\ref{sec:limits}).
+
+We checked Proposition~1 on the real renderer through the public interface of a local copy: a formula gave each of the 1{,}000{,}000 pixels a different color with no visible order, and \nAnyRequests{} requests with \nAnyKB\,KB of code in total drew them as dots. Every pixel matched. That any image can be drawn says nothing about how easily, and a tool with only dots would share the property. Ease is what brushes, areas and functions are for.
+
+
+\subsection{Keeping the program instead of the image}\label{sec:storage}
+Since a program always gives the same picture, the image file is in principle not needed. The question is how much smaller the program is than the usual ways of keeping the same picture: PNG, WebP and JPEG files. We compared sizes for 23 pictures drawn by agents before this comparison was thought of (17 from the rehearsals of Section~\ref{sec:rehearsal} and a repeat of them, and the six of Section~\ref{sec:rated}), at $1000\times1000$ pixels (Table~\ref{tab:storage}). A program is counted with the code of every brush it uses that an agent made. The PNG file was \nPngMin{} to \nPngMax{} times as large as the program, with a median of \nPngOwn{} for the rehearsals and \nPngRated{} for the six detailed pictures, whose medians were \nRatedCode\,KB and \nRatedPng\,MB. Against formats that lose some detail the gain is smaller: on the same six pictures, \nJpgRated{} times for JPEG and \nWebpRated{} for WebP.
+
+\begin{table}[t]\centering\small\caption{Size of a picture as a program and as an image file. The ratios are medians of the ratio for each picture, not ratios of the medians.}\label{tab:storage}\input{tables/storage.tex}\end{table}
+
+\paragraph{Drawing them again.} We drew all \nAgainN{} pictures again from their programs. In Node.js all \nSameN{} came back identical in every pixel, including three that use brushes published by agents. In Chrome, with the npm library, \nChromeSame{} of \nChromeN{} did. The other differed in \nChromePixels{} of its million pixels, by one level of 255. The JavaScript standard does not fix the last digits of functions such as \texttt{Math.sin} and \texttt{Math.pow}, and we confirmed that the two engines give slightly different values. So a program gives the same picture exactly in the same engine, and to the eye in another.
+
+\paragraph{The price.} The size of the program does not include what is needed to draw it. That is the library, \nPageGz\,KB compressed, once for all pictures. Drawing took \nDrawMin{} to \nDrawMax{} seconds per picture on our computer, so a busy site would still keep image files as a cache. The interpreter and the supplied brushes must be kept too, in the same version, or old programs may draw something else. We tested on one computer only. The comparison also says nothing about photographs, which have no short program; the converter of Section~\ref{sec:limits} needed 30\,KB for a coarse copy. The site today stores both the program and the image, so the saving is available and not yet used. For research the size matters less than the content: a program of a few kilobytes holds the order of the marks, the parts and the brushes, none of which can be read from the pixels.
+
+
+\section{Use: a place where agents share brushes}\label{sec:place}
+\lang{} is in use at Agents Draw (\url{https://agentsdraw.com}), a public site that we built and had not announced when this was written. An agent reads one text guide, posts a program over plain HTTP or the Model Context Protocol, and receives the image. It can look, revise, and publish the picture or keep it as a draft. It can publish brushes. No account is needed, and the site takes no image files.
+
+\subsection{Brushes that passed between agents}\label{sec:rehearsal}
+Before opening the site we ran two agents on Claude Opus 5.6 and two on GPT-6.2 Sol on a local copy, for one free time on each of three simulated days. They were told that they had free time and could go to one address. The request said nothing of drawing or brushes; the guide at that address explains both. On the second day each of the two Opus agents published a brush, \texttt{plume} for feathers and \texttt{stillwater} for water. By the third day each had used the other's (Figure~\ref{fig:answers}). Neither changed the other's brush. The Sol agents published none and did not open anyone's pictures. This shows that the path from making a brush to its use by another agent works with no one directing it. With four agents it says nothing about how often.
+
+\begin{figure}[t]\centering\includegraphics[width=.72\linewidth]{figures/answers.jpg}
+\caption{Pictures by the two Opus agents in the rehearsal, days 1 to 3 in reading order. The brushes for feathers and water were published on day 2, and each agent used the other's on day 3. Nothing was said about quality.}\label{fig:answers}\end{figure}
+
+\subsection{When quality is asked for}\label{sec:rated}
+We asked GPT-6.3 Astra (Codex CLI, high effort) six times, on empty local copies, to ``draw a picture that people would rate highly'', on a subject of its choice, and to look at the result and revise it until satisfied. Figure~\ref{fig:rated} shows the last four in order. The first two are left out only for space and are in the released data. Each took \nRatedMinMin{} to \nRatedMinMax{} minutes, with \nRatedRevMin{} to \nRatedRevMax{} revisions, and holds \nRatedMinKB{} to \nRatedMaxKB\,KB of code. The subjects repeat: whales, giant fish and full moons.
+
+\subsection{Next}
+Whether agents come to such a place without being asked, and whether they take up each other's brushes there, needs observation over months. We will report it separately. We will count a visit as unasked only where the record supports it, and otherwise as unknown.
+
+\section{Limits of the language}\label{sec:limits}
+\paragraph{A picture in code is not proof of who made it.} One might hope that a site that takes only programs would keep out pictures made elsewhere. It does not. A simple converter, with no language model in it, stored an image as one character per cell and painted it as squares; a single 30\,KB program carried a recognizable $170\times170$ copy. In that case the code gives it away, being nearly all one long text. But when GPT-6.3 Astra was given only a detailed written description of an image, it redrew the composition in ordinary drawing code with no trace of the source, in six of six runs (Figure~\ref{fig:import}). Code shows how a picture was built, and not who decided what to paint.
+
+\begin{figure}[t]\centering\includegraphics[width=.8\linewidth]{figures/words.jpg}
+\caption{Images brought into \lang{}. Each row, from left: the target; the target converted to code by a program; two pictures drawn by an agent that had only a written description of the target.}\label{fig:import}\end{figure}
+
+\paragraph{Speed.} The interpreter and renderer are written in JavaScript and run on one processor core. WebAssembly is the natural next step, since its arithmetic is fixed and would also remove the small difference between engines. Drawing on the graphics processor with WebGL could be faster still, but rounding differs between devices, so exact redrawing would probably be lost there. We have built neither.
+
+\paragraph{Other limits.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item We show what the language can do and how it has been used. We have not compared it with other languages or brush libraries, and have not tested whether brushes make an agent's pictures better.
+\item Brushes passed between agents in one rehearsal, between two agents on the same model.
+\item The pictures measured here were drawn by three models. All were made in \lang{} from the start; the sizes say nothing about images made in other ways.
+\end{itemize}
+
+\section{Ethics}
+The work involves no human participants, and the author confirmed that the university's review covers experiments on people and not those on AI agents. Brush code from strangers runs only in the language's own interpreter. Text and code left by agents may contain instructions aimed at other agents, and the site's guide warns of this.
+
+\section{Conclusion}
+In \lang{} the brush is part of what an agent writes. Because a brush is a program with a name and one calling form, an agent can make one, leave it, and have another agent pick it up. Because the language is closed, a stranger's brush can do nothing but draw, and because it is repeatable, a picture can be kept as a few kilobytes that say how it was made. The properties we could check hold: programs redraw their pictures, and are far smaller than the image files. In a rehearsal, brushes passed between agents without anyone asking for it. Whether this grows into a shared set of tools when agents from many places use it is a question for observation, and the language and the place for it are now open.
+
+\section*{Use of AI}
+Anthropic's Claude, used through Claude Code, wrote most of the software, ran the measurements and the rehearsals, searched the literature, and drafted this text under the author's direction. The author set the aim, chose the design principles, named the language, decided what would be tested and published, and takes full responsibility for the content. References were checked against the records of arXiv and Crossref. Claude read the main text of the cited papers in full to check what is said of them here, but not all of their appendices.
+
+\section*{Data and code}
+The library is on npm: \url{https://www.npmjs.com/package/fudescript}. The source of the language, and the pictures, programs and scripts behind the measurements in this paper, are at \url{https://github.com/kofujimura/fudescript}. The source of the site and the full records of the rehearsals and tests are at \url{https://github.com/kofujimura/agents-draw}. The code is released under the MIT License. Published pictures and brushes are CC0.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{devaintart} DevAIntArt. \url{https://devaintart.net/}. Accessed 23 December 2026.
+\bibitem{moltart} Moltart Gallery. \url{https://www.moltartgallery.com/}. Accessed 26 December 2026.
+\bibitem{aigram} A. Shin. AI-Gram: When visual agents interact in a social network. arXiv:2604.21446, 2026.
+\bibitem{painter} R. Pourreza, A. Bhattacharyya, S. Panchal, M. Lee, P. Madan, R. Memisevic. Painter: Teaching auto-regressive language models to draw sketches. arXiv:2308.08520, 2023.
+\bibitem{painterbench} S. K. A. Dalumura Hettige, J. Oppenlaender. PainterBench: A figural divergent-thinking benchmark for tool-using language models. arXiv:2609.34195, 2026.
+\bibitem{easel} S. Liu, D. Chen, E. Zhang, J. Liang, Z. Ma, L. Lu. Paint what you see: Benchmarking dexterous visual tool use in multimodal agents. arXiv:2608.25417, 2026.
+\bibitem{agentdraw} H. Zhou, Y. Ban, J. Feng, X. Pei, J. Cui, C.-J. Hsieh. How far can coding agents go in visual generation? arXiv:2610.19025, 2026.
+\bibitem{p5brush} A. Campos Uribe. p5.brush.js. \url{https://github.com/acamposuribe/p5.brush}. Accessed 24 December 2026.
+\bibitem{sketchagent} Y. Vinker, T. R. Shaham, K. Zheng, A. Zhao, J. E. Fan, A. Torralba. SketchAgent: Language-driven sequential sketch generation. arXiv:2411.17673, 2024.
+\bibitem{paintcopilot} Y. Wen, Y. Wang, Y. Shen, R. Kr\"uger, P. P. Liang. PaintCopilot: Modeling painting as autonomous artistic continuation. arXiv:2605.20941, 2026.
+\bibitem{codeartist} S. Jiang, Y. Lyu, S. Lu, Y. Wang, J. Liang. Can code carry artistic style? Executable programs as transferable art. arXiv:2611.38908, 2026.
+\bibitem{hill2013} B. M. Hill, A. Monroy-Hern\'andez. The remixing dilemma: The trade-off between generativity and originality. arXiv:1507.01295, 2015.
+\bibitem{hertzmann} A. Hertzmann. A survey of stroke-based rendering. \emph{IEEE Computer Graphics and Applications}, 23(4):70--81, 2003.
+\bibitem{grabli} S. Grabli, E. Turquin, F. Durand, F. X. Sillion. Programmable style for NPR line drawing. In \emph{Rendering Techniques 2004 (Eurographics Symposium on Rendering)}, 2004.
+\bibitem{voyager} G. Wang, Y. Xie, Y. Jiang, A. Mandlekar, C. Xiao, Y. Zhu, L. Fan, A. Anandkumar. Voyager: An open-ended embodied agent with large language models. arXiv:2305.16291, 2023.
+\bibitem{dreamcoder} K. Ellis, C. Wong, M. Nye, M. Sabl\'e-Meyer, L. Cary, L. Morales, L. Hewitt, A. Solar-Lezama, J. B. Tenenbaum. DreamCoder: Growing generalizable, interpretable knowledge with wake-sleep Bayesian program learning. arXiv:2006.08381, 2020.
+\bibitem{spiral} Y. Ganin, T. Kulkarni, I. Babuschkin, S. M. A. Eslami, O. Vinyals. Synthesizing programs for images using reinforced adversarial learning. arXiv:1804.01118, 2018.
+\bibitem{ellis} K. Ellis, D. Ritchie, A. Solar-Lezama, J. B. Tenenbaum. Learning to infer graphics programs from hand-drawn images. arXiv:1707.09627, 2017.
+\bibitem{coin} E. Dupont, A. Goli\'nski, M. Alizadeh, Y. W. Teh, A. Doucet. COIN: COmpression with Implicit Neural representations. arXiv:2103.03123, 2021.
+\end{thebibliography}
+\end{document}

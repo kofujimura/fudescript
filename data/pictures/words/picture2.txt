@@ -1,0 +1,78 @@
+A square, softly textured illustration of a winter landscape, with a single bare fruit tree standing in deep snow, a small gray bird perched on one of its right-hand branches, and eight bright orange fruits providing the only strongly saturated color in the scene. The composition is quiet and spacious, with a pale, horizontally streaked sky, layers of distant blue-gray mountains, and a gently undulating white foreground. Small white snowflakes are scattered throughout the image. There is no border or lettering.
+
+**Overall composition**
+
+The tree is the dominant subject. Its trunk emerges from the snow slightly left of center, at about 39% of the image width and 87% of the image height. Its crown spreads broadly across the middle and upper portions of the picture, from approximately 10% to 82% of the width, with the highest twig reaching about 12% down from the top. The tree has an irregular, open, roughly fan-shaped silhouette, wider toward the upper middle and tapering down to a relatively narrow trunk. Much of the sky remains visible between the branches. The crown extends farther to the right than the trunk's position might suggest, and the bird sits in this more open right-hand area. One detached orange fruit lies in the snow in the lower right, almost directly beneath the bird.
+
+**Sky and atmosphere**
+
+The sky fills most of the background. At the very top it is a muted, medium-light blue-gray, gradually becoming paler and less blue toward the middle. Around the middle of the image it transitions into a warm, light stone-gray, then into a faintly pinkish beige and creamy peach near the mountain horizon. The warmest, brightest area is low in the sky, behind the lower branches and immediately above the mountains. There is no visible sun.
+
+The entire sky is made up of numerous fine, overlapping, almost horizontal brush lines. These vary in thickness, length, transparency, and shade. Some are broad, softly blended bands, while others are thin pencil-like streaks. They are slightly wavy and gently bowed rather than perfectly straight, giving the sky a layered, hand-painted appearance. The upper blue-gray area has darker and lighter silvery streaks, while the lower area has alternating warm ivory, dusty beige, and gray lines. There are no sharply defined clouds.
+
+Dozens of small, round white snowflakes float against the sky, mountains, tree, and foreground. They are irregularly spaced and vary from tiny pinpoints to soft-edged circles about 6–8 pixels across in a 1000-pixel-square image. Some are bright white, others slightly translucent. A few larger flakes appear near the upper left, across the middle right, and near the lower mountain slopes. Several overlap the dark tree branches, making them particularly noticeable. The snowfall is light, with ample space between individual flakes.
+
+**Distant mountains**
+
+A succession of low, overlapping mountain ridges stretches across the full width of the image in the lower third. The highest distant ridge is on the right, with a rounded peak at approximately 83% of the width and 63% of the height. It slopes gradually downward toward the right edge and descends in a longer, uneven series of shallow humps toward the center. On the left, a separate pale ridge begins at the edge around 65% of the image height, undulates gently across the left side, then slopes down toward a broad valley behind the trunk at approximately 74% of the image height.
+
+These far mountains are very pale, hazy gray with a slight blue cast. Their upper contours are soft, made from several overlapping translucent strokes, with some warm sky color showing through. Their interiors retain subtle horizontal streaks.
+
+A darker blue-gray ridge lies in front of them, occupying a band roughly between 71% and 82% of the image height. It begins at the left edge, dips into a shallow valley around the left eighth of the picture, rises behind the trunk, and forms a broad rounded summit just right of center at about 57% of the width. It descends again toward the right in small, irregular rolling shapes. The nearer ridge has a more solid, muted slate-blue fill with slightly darker overlapping outlines along its crest. There are no individual trees, buildings, or other details on the mountains.
+
+**Snow-covered ground**
+
+The foreground is a broad expanse of warm off-white snow occupying approximately the bottom fifth of the image. Its upper boundary is a gently curving line that starts around 81% of the height at the left, dips slightly, rises to around 79% near the center-right, then falls back toward 82% at the right edge.
+
+The snow is mostly a pale ivory-gray, with sweeping horizontal strokes of pure white, very light blue-gray, and faint gray indicating shallow drifts and depressions. There are long, narrow, slightly curved strokes across the left and right sides, with more overlapping white highlights near the bottom. The snow has a smooth, quiet surface, without footprints.
+
+A raised white mound surrounds the base of the tree, obscuring the bottom edge of the trunk. The mound extends from about 29% to 53% of the image width and reaches its highest point just to the right of the trunk. A broad, pale blue-gray shadow stretches diagonally from the tree base toward the lower right, widening into a soft, irregular elongated shape behind the fallen fruit. Its edges are layered and translucent, with darker blue-gray strokes underneath. A few thin blue-gray lines run horizontally across the snow beneath it.
+
+**Tree trunk and branches**
+
+The trunk is dark brown, nearly charcoal in places, and strongly outlined with rough, irregular blackish-brown strokes. It is about 5–6% of the image width at its base. It starts around x=390, y=870 in a 1000-by-1000 coordinate system, curves slightly to the right as it rises, then bends back toward the left around y=650. It divides into several thick, twisting upright limbs. The trunk is uneven and knotted, with no perfectly straight sections.
+
+The bark is drawn using many closely layered, mostly vertical strokes in black-brown, dark chocolate, gray-brown, muted taupe, and pale silvery gray. The right side of the trunk is predominantly very dark, while the left and central portions contain long, broken, whitish-gray highlights. These pale marks resemble snow caught on the rough bark as well as reflected light. They have jagged edges and are interrupted by small dark scratches and narrow parallel lines. The tree has a distinctly sketchy, heavily worked texture, with repeated outlines and visible individual pen or brush marks.
+
+At about two-thirds of the image height, the trunk separates into a pronounced V. The left limb bends up and left, then becomes more vertical around x=345. It continues into a dense collection of branches reaching into the upper-left and central crown. The thicker right limb sweeps diagonally up and right, passing through the middle of the crown around x=460, y=490, then divides into several upward-reaching and outward-reaching branches. Many limbs cross one another, creating irregular triangular and diamond-shaped spaces between them.
+
+A lower branch emerges from the left side of the trunk at around x=400, y=770. It curves diagonally upward and left toward x=305, y=690, then continues toward x=245, y=610, ending beneath an orange fruit. Several thinner twigs split from this branch and extend nearly horizontally to the left, some reaching x=160 around y=660–695. Another fine twig projects diagonally left beneath the fruit. This lower branch is isolated from the denser crown, leaving a large open area of sky around it.
+
+The main left portion of the crown contains several thick, curved, interwoven limbs. One sweeps from around x=350, y=515 diagonally upward and left through x=290, y=410 toward x=220, y=355. It divides into finer branches extending toward the left edge of the crown. A long, mostly horizontal twig reaches as far left as x=100 around y=330, with a few short, downward-pointing forks. Another branch curves upward toward the orange fruit near x=175, y=270. Higher in the crown, a tangled network of thin twigs reaches upward to between y=145 and y=220. Some bend to the left, some are nearly vertical, and others angle toward the middle, crossing in front of the main upright limbs.
+
+The central crown is particularly dense, with multiple dark, narrow, overlapping stems extending upward from the central fork. Tall branches rise around x=400–560. Some terminate in short, blunt forks, while others curve outward. The tallest narrow shoot is near x=613, reaching y=120. A neighboring twig angles toward x=663, y=140. Several smaller upright tips around x=510–580 form a loose cluster surrounding the highest orange fruit. The uppermost branches are slender and leafless, with rough, dark gray-brown outlines.
+
+On the right, a substantial limb extends diagonally from the central tree toward x=615, y=310, then becomes almost horizontal as it proceeds toward x=710. It splits into fine, angular twigs reaching x=785. Several branches curve upward toward the orange fruit at x=745, y=250, while another smaller fork supports the orange fruit below it at x=740, y=350. Behind these, a few thin branches arc upward to x=700, y=170.
+
+A second broad right-hand branch begins near the middle of the tree at x=460, y=500 and extends outward to x=580, y=465. From here one branch angles gently upward to the right, splitting into several thin, bare shoots around x=740–785, y=365–445. Another curves downward slightly and then becomes almost horizontal, forming the perch beneath the bird at approximately y=510. This branch continues past the bird into two delicate twigs reaching x=810–820. A smaller branch splits downward beneath the perch, bending toward x=705, y=575, and ending in a few fine twigs around y=625. Other short, angular branches project to the right from the lower center of the tree, including a nearly horizontal one around y=575 that bends down at its tip.
+
+All the branches have irregular thicknesses, tapering from heavy, dark limbs to thin, scratchy twigs. Many of the upward-facing surfaces carry broken strips of pale gray-white snow. The thicker branches have dark undersides and pale, uneven upper edges. Some snow marks are continuous narrow streaks, while others are small white dashes or rounded patches. The tree is completely bare of leaves.
+
+**Orange fruits**
+
+There are seven orange fruits hanging on the tree and one fallen fruit on the ground. They resemble small, squat persimmons, generally round but slightly wider than they are tall, with softly flattened tops and irregular lower contours. Each is about 3.3–4.6% of the image width. Their vivid orange color stands out sharply against the subdued winter palette.
+
+Each fruit has a darker burnt-orange or reddish-orange outer portion, a brighter tangerine center, and short, curved golden-orange highlight strokes across its upper half. At the top is a small, dark olive-brown, star-shaped cluster of pointed sepals and a short dark stem. The surfaces are rendered with a few visibly layered, curved brush marks rather than smooth shading.
+
+Their positions are as follows, measured from the upper-left corner of the square.
+
+- At approximately (175, 268), a small orange fruit hangs at the upper-left edge of the crown, above a diagonal branch.
+- At (522, 190), the highest and one of the largest fruits sits among the upright central twigs, just right of the image's vertical centerline.
+- At (472, 253), a smaller fruit hangs below and to the left of the highest fruit, between two dark upright branches.
+- At (744, 249), a fruit hangs near the far upper-right edge of the crown.
+- At (741, 348), another slightly smaller fruit hangs almost directly below the previous one, at the end of a thin fork.
+- At (438, 476), a relatively large fruit sits close to the central fork of the tree, surrounded by dark limbs and pale snow markings.
+- At (230, 569), a bright, isolated fruit hangs at the top of the low, left-reaching branch, well below the rest of the crown.
+- At (690, 905), the fallen fruit rests in the foreground snow. Its short stem points upward, and its lower edge is partly concealed by a small, rounded white snowdrift. A thin blue-gray shadow lies beneath and around it.
+
+**Bird**
+
+A single small bird is perched on the long right-hand branch, centered around x=730, y=480. It faces left, toward the trunk. Including its tail and beak, it spans approximately 11% of the image width, from x=673 to x=783. Its head reaches y=442, and the tip of its tail extends to around y=520.
+
+The bird has a plump, rounded body, a small rounded head that blends into the back, and a short, sharply pointed dark triangular beak projecting horizontally to the left. Its head and back are muted medium slate-gray, with a slightly bluish cast. A tiny near-black circular eye sits on the left-facing side of the head, with a small rusty brown-orange cheek patch just behind and below it. The throat and belly are lighter, a soft silvery blue-gray, with a few short pale strokes suggesting feathers.
+
+A large, tapered dark charcoal-gray wing lies along its side, beginning near the shoulder and slanting down toward the right. The wing and long narrow tail form a continuous pointed shape extending beyond the body. The tail is dark gray with slightly uneven feather tips, angled downward to the right. Two very slender dark legs descend from the belly, ending in tiny feet gripping the branch. The bird is rendered with simpler, smoother shapes than the heavily textured tree, and its pose is still and relaxed.
+
+**Light and artistic treatment**
+
+The lighting is soft and diffuse, like an overcast winter afternoon with a faint warm glow near the horizon. There are no harsh highlights or sharply defined cast shadows. The overall palette is restrained, consisting of dusty blue-gray, warm pale gray, cream, white, charcoal brown, and silvery bark highlights, punctuated by the intense orange fruits and the bird's tiny warm cheek marking. The illustration combines softly blended, horizontally brushed background layers with expressive, scratchy, overlapping linework in the foreground. It has the appearance of a hand-drawn digital painting, with a calm, slightly nostalgic atmosphere and an emphasis on the intricate silhouette of the bare tree against the luminous snowy landscape.

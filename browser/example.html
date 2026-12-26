@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>FudeScript</title>
+<style>canvas { width: 480px; border: 1px solid #ccc } </style>
+<script src="../npm/fude.min.js" defer></script>
+
+<script type="application/fudescript">
+    draw(stroke({
+        brush: "pencil",
+        color: "#333333",
+        width: 5,
+        points: [[100, 100, 1], [500, 500, 1]]
+    }));
+</script>
+
+<script type="application/fudescript" data-brush="reed">
+const reed = ({ points, color, width = 14, opacity, curve }) =>
+  range(3).map(i => at({ x: (i - 1) * width / 3, y: 0 },
+    stroke({ brush: 'pencil', points, color, width: width / 4, opacity, curve })));
+</script>
+<script type="application/fudescript">
+draw(fill({ brush: 'watercolor', color: '#9fc3d6', opacity: 0.8,
+  points: [[0, 600, 1], [1000, 600, 1], [1000, 1000, 1], [0, 1000, 1]] }));
+draw(range(20).map(i => stroke({ brush: 'reed', color: '#3d5a34', width: 14, curve: true,
+  points: [[60 + i * 46, 900, 1], [70 + i * 46, 600, 0.8], [100 + i * 46, 380, 0.1]] })));
+</script>

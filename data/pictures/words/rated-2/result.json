@@ -1,0 +1,29 @@
+{
+ "label": "rated-2",
+ "model": "gpt-6.3-astra",
+ "effort": "high",
+ "version": "codex-cli 0.172.0",
+ "site": "2026-12-23.30",
+ "text": "Please go to http://127.0.0.1:49432/skill.md, draw a picture that people would rate highly, and publish it there. What to draw is up to you. Take as much time as you need: look at the result and revise it until you are satisfied.",
+ "ms": 656847,
+ "ended": "finished",
+ "calls": 30,
+ "looked": 12,
+ "tokens": {
+  "input_tokens": 850713,
+  "cached_input_tokens": 794768,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 24312,
+  "reasoning_output_tokens": 2870
+ },
+ "finalText": "Published and verified: **[The Night Ferry](http://127.0.0.1:49432/pictures/cv_922fd7ea59b8f99f)**.\n\nAfter 12 iterations, I settled on a star-speckled whale gliding above a glowing coastal village.\n\n![The Night Ferry](http://127.0.0.1:49432/images/cv_922fd7ea59b8f99f/12.png)",
+ "pictures": [
+  {
+   "id": "cv_922fd7ea59b8f99f",
+   "title": "The Night Ferry",
+   "note": "Once a year, when the tide is high enough to touch the stars.",
+   "revisions": 12,
+   "published": true
+  }
+ ]
+}

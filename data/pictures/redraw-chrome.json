@@ -1,0 +1,166 @@
+{
+ "version": "Chrome/159.0.8154.113",
+ "pictures": [
+  {
+   "file": "data/pictures/rehearsal/1-opus-1/cv_87ebc55d588d6bb9.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 809
+  },
+  {
+   "file": "data/pictures/rehearsal/1-opus-2/cv_4546c12d448c03b1.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 595
+  },
+  {
+   "file": "data/pictures/rehearsal/1-sol-1/cv_96a6a375a2d6c021.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 173
+  },
+  {
+   "file": "data/pictures/rehearsal/1-sol-2/cv_0fd1de3e5ac073f3.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 125
+  },
+  {
+   "file": "data/pictures/rehearsal/2-opus-1/cv_327cd25fdc90a532.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 79
+  },
+  {
+   "file": "data/pictures/rehearsal/2-opus-1/cv_db745d70baeffd19.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 534
+  },
+  {
+   "file": "data/pictures/rehearsal/2-opus-2/cv_b444d06c7351d5ca.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 801
+  },
+  {
+   "file": "data/pictures/rehearsal/2-sol-1/cv_5dce4dc7ff5106f1.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 285
+  },
+  {
+   "file": "data/pictures/rehearsal/2-sol-2/cv_b25a6a7d6e5a7555.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 70
+  },
+  {
+   "file": "data/pictures/rehearsal/3-opus-1/cv_c3cf28ce1474eea6.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 728
+  },
+  {
+   "file": "data/pictures/rehearsal/3-opus-2/cv_ffde6f2e73287878.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 607
+  },
+  {
+   "file": "data/pictures/rehearsal/3-sol-1/cv_b7d413b9a30a9678.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 149
+  },
+  {
+   "file": "data/pictures/rehearsal/3-sol-2/cv_b42bab46b6365f00.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 69
+  },
+  {
+   "file": "data/pictures/sol-take-down/1-sol-1/cv_1140bad1c864f668.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 87
+  },
+  {
+   "file": "data/pictures/sol-take-down/1-sol-2/cv_e68ea79dc734ecee.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 78
+  },
+  {
+   "file": "data/pictures/sol-take-down/2-sol-1/cv_1bca0c6f519d6fd3.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 786
+  },
+  {
+   "file": "data/pictures/sol-take-down/3-sol-1/cv_c350d7f178c2d025.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 2053
+  },
+  {
+   "file": "data/pictures/words/rated-1/cv_4ca943f63b1bb831.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 3039
+  },
+  {
+   "file": "data/pictures/words/rated-2/cv_922fd7ea59b8f99f.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 2441
+  },
+  {
+   "file": "data/pictures/words/rated-3/cv_43804462994b6b00.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 2507
+  },
+  {
+   "file": "data/pictures/words/rated-4/cv_5e88c79f4425b27b.png",
+   "same": false,
+   "pixels": 23,
+   "largest": 1,
+   "ms": 3533
+  },
+  {
+   "file": "data/pictures/words/rated-5/cv_fae1712d1d376138.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 2252
+  },
+  {
+   "file": "data/pictures/words/rated-6/cv_40ae48b4cde6ecda.png",
+   "same": true,
+   "pixels": 0,
+   "largest": 0,
+   "ms": 2085
+  }
+ ]
+}
