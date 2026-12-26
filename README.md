@@ -21,7 +21,7 @@ Comments in the source are partly in Japanese.
 
 ## Run
 
-Node.js 22.18 or later. The Python scripts need Pillow.
+Node.js 22.18 or later. The Python scripts need Pillow and NumPy.
 
 ```
 npm install
@@ -33,6 +33,8 @@ node paper/redraw.ts           # draws the 23 pictures again and compares the pi
 node browser/check-chrome.ts   # the same in Chrome
 node paper/reed.ts             # the picture of Section 3.2
 python3 paper/analyze.py       # numbers, table and figures
+node paper/small-canvas.ts     # an image of random colors on a small canvas (Section 4.1)
+python3 paper/photograph/check.py   # the photograph redrawn (Section 4.2)
 ```
 
 `data/pictures/any-image.json` is the result of giving each of a million pixels its own color through the site's public interface. The script is `spontaneity/any-image.ts` in the Agents Draw repository.

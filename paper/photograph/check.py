@@ -5,6 +5,8 @@ from PIL import Image
 D = 'data/astronaut'; ref = Image.open(f'{D}/photo.png').convert('RGB'); A = np.asarray(ref).astype(float)
 def size(f, **k): b = io.BytesIO(); ref.save(b, f, **k); return len(b.getvalue())
 def psnr(p): return 10 * np.log10(255**2 / np.mean((A - np.asarray(Image.open(p).convert('RGB')).astype(float))**2))
+# the two JPEG files of the paper: quality 90 as Pillow saves it, and the best quality within the size of the first program
+q29 = io.BytesIO(); ref.save(q29, 'JPEG', quality=29, optimize=True); print('paper', {'jpeg90': size('JPEG', quality=90), 'jpeg29': len(q29.getvalue()), 'psnr29': round(psnr(q29), 2)})
 print('photo', {'png': size('PNG', optimize=True), 'jpeg90': size('JPEG', quality=90, optimize=True), 'webp90': size('WEBP', quality=90, method=6)})
 for i in (1, 2):
     r = f'{D}/run-{i}'; code = open(f'{r}/picture.js').read(); H = sorted(f for f in os.listdir(f'{r}/history') if f.endswith('.js')); ev = [json.loads(l) for l in open(f'{r}/events.jsonl')]

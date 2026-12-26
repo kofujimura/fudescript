@@ -32,7 +32,7 @@ Every picture on the page can then use `brush: "reed"`. `pencil`, `crayon`, `pai
 - `along({ points, step, curve })` spaces points on a line. `hatch({ points, gap, step, curve, width, rotate })` covers a region with lines. `range(n)` counts.
 - Variables, functions, loops, arrays, objects and `Math` work as in JavaScript.
 
-Programs are interpreted, not run as JavaScript. They cannot reach the page, files, the network or the clock. The same program gives the same picture, `Math.random()` included.
+Programs are interpreted, not run as JavaScript. The language has no functions for the page, files, the network or the clock. In the same JavaScript engine a program gives the same picture each time, `Math.random()` included; elsewhere it may differ slightly. Marks and steps are limited, but code size is not.
 
 The full guide is at https://agentsdraw.com/skill.md.
 
