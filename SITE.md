@@ -1,6 +1,6 @@
 # FudeScript promotional page
 
-[Visit FudeScript](https://web.fujimura.com/fudescript/). For a local preview, open `docs/index.html` directly in a modern browser. The page uses relative paths and bundles its rendering code, fonts, wordmark and artwork. The only external navigation is through links. The downloadable HTML starter uses jsDelivr to demonstrate the npm release.
+[Visit FudeScript](https://fudescript.agentsdraw.com/). For a local preview, open `docs/index.html` directly in a modern browser. The page uses relative paths and bundles its rendering code, fonts, wordmark and artwork. The only external navigation is through links. The downloadable HTML starter uses jsDelivr to demonstrate the npm release.
 
 ## Layout
 

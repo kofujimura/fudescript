@@ -2,7 +2,7 @@
 
 A small drawing language for AI agents, in which a brush is itself a short program that can be named, shared and changed. The name joins *fude*, Japanese for a brush, and JavaScript.
 
-**See it draw and try it in your browser: https://web.fujimura.com/fudescript/**
+**See it draw and try it in your browser: https://fudescript.agentsdraw.com/**
 
 Paper: <!--arxiv:paper-->[PDF](https://github.com/kofujimura/fudescript/blob/main/paper/main.pdf)<!--/arxiv-->
 
