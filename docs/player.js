@@ -5,22 +5,24 @@
  const canvas=get('picture'), ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
  const raster=makePainter(), frame=ctx.createImageData(1000,1000);
  const pen=get('pen'),play=get('play'),seek=get('seek'),expand=get('expand');
- const start=10000,max=12000,steps=study.steps.slice(1),speeds=[1,1.5,2,.5];
+ const max=study.ms,steps=study.steps.slice(1),speeds=[1,1.5,2,.5];
  let elapsed=0,active=false,last=0,handle=0,rate=0,cursor=0,resume=false;
  const marks=study.marks.map(([at,width,opacity,color,curve,area,points])=>({
    at,width,opacity,color,curve,points,fill:area?true:undefined
  }));
- // Retain the original paint order and brush movement on the source clock.
+ // The first frame holds the underpainting.
  raster.reset();
- while(cursor<marks.length && marks[cursor].at<=start)raster.paint(marks[cursor++]);
+ while(cursor<marks.length && marks[cursor].at<=0)raster.paint(marks[cursor++]);
  const opening={cursor,data:raster.snapshot()};
  const clock=ms=>'0:'+String(Math.floor(ms/1000)).padStart(2,'0');
  const limit=u=>Math.max(0,Math.min(1,u));
  const ease=u=>u*u*(3-2*u);
- const route=s=>{
+ // Long passages space their path evenly in time, the two last strokes by distance.
+ const route=(s,index)=>{
+   const even=index<steps.length-2;
    const list=s.path;
    const arc=[0];
-   for(let j=1;j<list.length;j++)arc.push(arc[j-1]+Math.hypot(list[j][0]-list[j-1][0],list[j][1]-list[j-1][1]));
+   for(let j=1;j<list.length;j++)arc.push(arc[j-1]+(even?1:Math.hypot(list[j][0]-list[j-1][0],list[j][1]-list[j-1][1])));
    return u=>{
     const d=arc.at(-1)*limit(u);
     let i=1;while(i<arc.length-1&&arc[i]<d)i++;
@@ -28,7 +30,7 @@
     return a.map((v,k)=>v+(b[k]-v)*t);
    };
  };
- steps.forEach(s=>s.locate=route(s));
+ steps.forEach((s,i)=>s.locate=route(s,i));
 
  function brush(ms){
    const index=steps.findLastIndex(s=>ms>=s.start),s=steps[index],u=(ms-s.start)/s.ms;
@@ -49,17 +51,16 @@
  }
  function show(ms){
    ms=Math.max(0,Math.min(max,ms));
-   const sourceTime=start+(study.ms-start)*ms/max;
    if(ms<elapsed){
     raster.restore(opening.data);
     cursor=opening.cursor;
    }
-   while(cursor<marks.length&&marks[cursor].at<=sourceTime)raster.paint(marks[cursor++]);
+   while(cursor<marks.length&&marks[cursor].at<=ms)raster.paint(marks[cursor++]);
    raster.flush(ctx,frame);
    elapsed=ms;
-   brush(sourceTime);
+   brush(ms);
    seek.value=Math.round(ms);seek.style.setProperty('--pct',ms/max*100+'%');
-   seek.setAttribute('aria-valuetext',clock(ms)+', '+(ms===max?'complete':steps.findLast(s=>s.start<=sourceTime).name));
+   seek.setAttribute('aria-valuetext',clock(ms)+', '+(ms===max?'complete':steps.findLast(s=>s.start<=ms).name));
    get('time').textContent=clock(ms);
  }
  function tick(now){

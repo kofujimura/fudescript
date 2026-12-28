@@ -58,7 +58,7 @@
 </div>
 <figure class="portrait">
 <div class="stage" id="stage">
-<canvas width="1000" height="1000" id="picture" aria-label="FudeScript painting after Vermeer, a close-up of a girl wearing a blue headscarf and a pearl earring. The final stroke places a white reflection in her eye."></canvas>
+<canvas width="1000" height="1000" id="picture" aria-label="FudeScript painting after Vermeer, a girl in a blue headscarf and a pearl earring looking over her shoulder against a dark ground. The final stroke places a white reflection in her eye."></canvas>
 <svg viewBox="0 0 46 396" id="pen" aria-hidden="true" hidden>
 <defs>
 <linearGradient id="shaft"><stop stop-color="#1c110d"/><stop offset=".14" stop-color="#713626"/><stop offset=".26" stop-color="#ab5942"/><stop offset=".37" stop-color="#7e3929"/><stop offset=".71" stop-color="#4b2119"/><stop offset="1" stop-color="#1a0f0d"/></linearGradient>
@@ -175,17 +175,14 @@ draw(stroke({
 <form method="dialog"><button aria-label="Close source" class="close">×</button></form>
 <div class="eyebrow">Portrait source</div>
 <h2 id="info-title">The last <em>stroke.</em></h2>
-<p>A white mark just eight pixels wide brings the nearer eye to life. Here is the final instruction in the portrait.</p>
+<p>A white mark just six pixels wide brings the nearer eye to life. Here is the final instruction in the portrait.</p>
 <div class="snippet"><div class="bar"><span>portrait.fude.js</span><button data-copy="last"><svg><use href="#copy"/></svg>Copy</button></div><pre id="last">draw(stroke({
-  brush: 'plain', color: '#ffffff',
-  width: 8, curve: true,
-  points: [
-    [406,495,.62], [409,493,1], [413,492,.45]
-  ]
+  brush: 'plain', color: '#ffffff', width: 6, curve: true,
+  points: [[383, 442, .6], [384, 445, 1], [383, 448, .7]]
 }));</pre></div>
-<p>The colors and brush paths in this study were computed from a reference image of the painting and written into the program. An agent did not choose them by eye. A single opaque shape defines the cheek and jaw. The paint brush lays fine strands of color over that ground. Each sweep of the cursor follows a group of marks. The program needs no image file to render the portrait.</p>
+<p>The colors and brush paths in this study were computed from a reference image of the painting and written into the program. An agent did not choose them by eye. The painting begins with a few hundred broad strokes. Smaller ones follow, one part of the picture at a time. The eyes stay dull until white paint gives them light. Except for the two catchlights, every stroke uses the same small filbert brush, defined at the top of the program. The program needs no image file to render the portrait.</p>
 <div class="actions"><a class="button" href="art/portrait.fude.js" download>Download full source ↓</a><a href="art/portrait.png" download>Save portrait ↓</a></div>
-<small>After Johannes Vermeer, <a href="https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/">Girl with a Pearl Earring</a>, c. 1665. Mauritshuis, The Hague. <a href="https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_EarringFXD.jpg">Reference image</a>.</small>
+<small>After Johannes Vermeer, <a href="https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/">Girl with a Pearl Earring</a>, c. 1665. Mauritshuis, The Hague. <a href="https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg">Reference image</a>.</small>
 </dialog>
 <div id="toast" role="status"></div>
 </body>

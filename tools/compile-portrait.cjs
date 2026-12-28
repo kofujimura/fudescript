@@ -23,17 +23,6 @@ const result=m.exports.render(inspected);
 const plain=require(pathUtil.join(root,'npm/fude.js')).render(code);
 assert.ok(Buffer.from(plain.rgb).equals(Buffer.from(result.rgb)),'Instrumentation changed the colors');
 fs.writeFileSync(path+'portrait.png',encodePng(result.rgb,result.size));
-function along(s,x,y){
- let best=Infinity,t=0,length=0;
- for(let j=1;j<s.path.length;j++){
-  const [a,b]=s.path[j-1],u=s.path[j][0]-a,v=s.path[j][1]-b,d=Math.hypot(u,v);
-  const z=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/d**2));
-  const e=Math.hypot(x-a-u*z,y-b-v*z);
-  if(e<best){best=e;t=length+d*z}
-  length+=d;
- }
- return t/length;
-}
 function bake(commands,rgb,draw){
  let ms=0;
  assert.equal(index,steps.length-1);
@@ -42,15 +31,9 @@ function bake(commands,rgb,draw){
   s.start=ms;
   const end=steps[i+1]?.at??commands.length;
   const groups=draws.filter(n=>n>s.at&&n<=end);
-  let k=s.at,prev=0;
+  let k=s.at;
   groups.forEach((until,j)=>{
-   const sample=commands[k].points;
-   let t=(j+.4)/groups.length;
-   if(i>=1&&i<=6){
-    const [x,y]=sample[Math.floor(sample.length/2)];
-    t=Math.min(1,Math.max(prev,Math.min(t+.045,along(s,x,y))));
-    prev=t;
-   }
+   let t=(j+.4)/groups.length;   // the cursor path is spaced evenly in time
    if(i>=steps.length-2)t=.72;
    const stamp=ms+Math.round(t*s.ms);
    for(;k<until;k++){
