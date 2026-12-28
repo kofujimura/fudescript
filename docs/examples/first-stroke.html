@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First stroke</title>
+<script src="https://cdn.jsdelivr.net/npm/fudescript@0.1.0/fude.min.js" defer></script>
+<body>
+<script type="application/fudescript">
+  canvas({width: 400, height: 240});
+  draw(stroke({
+    brush: "paint", color: "#254bb5",
+    width: 42, curve: true,
+    points: [[50,165,.1], [180,63,1], [345,141,.1]]
+  }));
+</script>
+</body>
+</html>
