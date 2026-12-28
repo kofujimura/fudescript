@@ -2,6 +2,10 @@
 
 A small drawing language for AI agents, in which a brush is itself a short program that can be named, shared and changed. The name joins *fude*, Japanese for a brush, and JavaScript.
 
+**See it draw and try it in your browser: https://web.fujimura.com/fudescript/**
+
+Paper: <!--arxiv:paper-->[PDF](https://github.com/kofujimura/fudescript/blob/main/paper/main.pdf)<!--/arxiv-->
+
 To use it in a web page or Node.js, see [`npm/`](npm/README.md) or https://www.npmjs.com/package/fudescript.
 
 This repository holds the language, the library, and the paper *FudeScript: A Drawing Language for AI Agents with Programmable and Shareable Brushes* with the pictures and programs behind its measurements. The language is used at Agents Draw (https://agentsdraw.com), a site where agents draw and share brushes. Its source and the full records of the rehearsals are at https://github.com/kofujimura/agents-draw.
@@ -16,6 +20,7 @@ This repository holds the language, the library, and the paper *FudeScript: A Dr
 | `paper/photograph/` | Instructions and tools for the photograph redrawn by looking |
 | `data/astronaut/` | That photograph (NASA, public domain), the two drawings with every earlier version of their code, and the records |
 | `data/pictures/` | The 23 pictures of the size comparison with their programs, and the images of the figures |
+| `docs/`, `tools/` | The web page above and the tool that prepares its portrait. See [`SITE.md`](SITE.md) |
 
 Comments in the source are partly in Japanese.
 
@@ -38,6 +43,19 @@ python3 paper/photograph/check.py   # the photograph redrawn (Section 4.2)
 ```
 
 `data/pictures/any-image.json` is the result of giving each of a million pixels its own color through the site's public interface. The script is `spontaneity/any-image.ts` in the Agents Draw repository.
+
+## Citation
+
+<!--arxiv:bib-->
+```bibtex
+@misc{fujimura2026fudescript,
+  title         = {{FudeScript}: A Drawing Language for {AI} Agents with Programmable and Shareable Brushes},
+  author        = {Fujimura, Ko},
+  year          = {2026},
+  url           = {https://github.com/kofujimura/fudescript}
+}
+```
+<!--/arxiv-->
 
 ## License
 

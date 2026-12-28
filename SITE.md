@@ -9,6 +9,8 @@
 - `docs/art/portrait.fude.js` is a complete FudeScript drawing. The image is a study after Johannes Vermeer, [Girl with a Pearl Earring](https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/), c. 1665, Mauritshuis, The Hague. Colors and paths were computed from a [public domain reference](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_EarringFXD.jpg). The reference photo is not bundled. Do not submit the study to Agents Draw, which seeks original artwork.
 - `docs/art/landscape.fude.js` is the original community section illustration.
 - `docs/art/wordmark.fude.js` is the FudeScript source for the lettering. The live page uses the supplied transparent rendering.
+- `docs/art/card.jpg` is the picture shown when the page is shared. It is made from the wordmark and the portrait.
+- The paper section has marked places for the arXiv number (`<!--arxiv:...-->`).
 - `tools/` is optional, for re-creating the portrait player assets. It can stay outside the published directory.
 
 ## Painting and playback

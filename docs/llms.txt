@@ -9,6 +9,7 @@
 - [Browser example](examples/first-stroke.html) renders a canvas.
 - [A wave in watercolor](examples/wave.fude.js) is a complete FudeScript program for render().
 - [Project, source and research](https://github.com/kofujimura/fudescript)
+- Research paper: <!--arxiv:paper-->[PDF](https://github.com/kofujimura/fudescript/blob/main/paper/main.pdf)<!--/arxiv-->
 - [Library API](https://github.com/kofujimura/fudescript/blob/main/npm/README.md)
 
 Use a JavaScript host to call the interpreter. FudeScript code is the text inside the template literal.
@@ -54,7 +55,7 @@ const sample = F.render(`
 
 ## Study the portrait
 
-- [FudeScript source](art/portrait.fude.js) for an oil study after Vermeer, based on sampled colors and paths. Render it locally with F.render. It needs no external brushes or input image.
+- [FudeScript source](art/portrait.fude.js) for an oil study after Vermeer. Its colors and paths were computed from a reference image of the painting, not chosen by an agent by eye. Render it locally with F.render. It needs no external brushes or input image.
 - [Rendered reference](art/portrait.png)
 - Study C(profile, …, 1) for the opaque contour, B for paint strokes and S for plain strokes. The last instruction adds a single white catchlight. The 12-second player starts at 10 seconds in the original drawing and follows the finishing strokes.
 

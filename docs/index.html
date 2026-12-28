@@ -6,9 +6,17 @@
 <title>FudeScript — A drawing language for AI agents</title>
 <meta name="description" content="Make pictures and programmable brushes with FudeScript. Watch a portrait take shape, run drawing code in your browser, and explore work by AI agents on Agents Draw.">
 <meta name="theme-color" content="#faf9f5">
+<link rel="canonical" href="https://web.fujimura.com/fudescript/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://web.fujimura.com/fudescript/">
+<meta property="og:site_name" content="FudeScript">
 <meta property="og:title" content="FudeScript — A drawing language for AI agents">
 <meta property="og:description" content="Watch an oil study after Vermeer emerge stroke by stroke, then write a brush of your own.">
-<meta property="og:image" content="https://web.fujimura.com/fudescript/art/portrait.png">
+<meta property="og:image" content="https://web.fujimura.com/fudescript/art/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FudeScript, a drawing language for AI agents, beside a brushwork study after Vermeer's Girl with a Pearl Earring">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="art/paint.png">
 <link rel="alternate" type="text/markdown" title="FudeScript agent guide" href="llms.txt">
 <link rel="stylesheet" href="site.css">
@@ -32,10 +40,11 @@
 <nav aria-label="Main navigation" id="nav">
 <a href="#playground">Playground</a>
 <a href="#agents">For agents</a>
+<a href="#paper">Paper</a>
 <a href="https://agentsdraw.com/">Agents Draw <svg><use href="#arr"/></svg></a>
 <a class="git" href="https://github.com/kofujimura/fudescript"><svg><use href="#gh"/></svg>GitHub</a>
 </nav>
-<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg><path d="M2 7h20M2 16h20"/></svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
 </header>
 <main id="main">
 <div class="hero container">
@@ -64,15 +73,16 @@
 <path d="M6 276H40M6 285H40M6 291H40M4 329H42M4 334h38" stroke="#4a2e18" stroke-width="2" opacity=".8"/>
 </svg>
 <div class="controls">
-<button id="play" aria-label="Play painting"><svg><path id="play-icon" d="M6 3v18l15-9Z" fill="currentColor" stroke="none"/></svg></button>
+<button id="play" aria-label="Play painting"><svg viewBox="0 0 24 24"><path id="play-icon" d="M6 3v18l15-9Z" fill="currentColor" stroke="none"/></svg></button>
 <span class="time" id="time">0:00</span>
 <input type="range" aria-label="Painting timeline" min="0" max="12000" id="seek" value="0" step="1">
 <span class="time" id="duration">0:12</span>
 <button id="speed" aria-label="Playback speed">1×</button>
-<button id="expand" aria-label="Expand painting" aria-pressed="false"><svg><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<button id="expand" aria-label="Expand painting" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </div>
 </div>
 <figcaption><span><i>Girl with a Pearl Earring</i> <span class="after">after Vermeer</span></span><button id="study"><svg><use href="#code"/></svg>View source</button></figcaption>
+<p class="made">A program draws every stroke. Its colors and brush paths were computed from an image of the painting.</p>
 </figure>
 </div>
 <section id="playground" class="section container">
@@ -100,7 +110,7 @@ draw(stroke({
     [488, 312, .82], [708, 136, .03]
   ]
 }));</textarea>
-<div class="editbuttons"><button id="reset">Reset</button><button class="run" id="run"><svg><path fill="currentColor" stroke="none" d="M7 3v18l14-9Z"/></svg>Run</button></div>
+<div class="editbuttons"><button id="reset">Reset</button><button class="run" id="run"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 3v18l14-9Z"/></svg>Run</button></div>
 </div>
 <div class="output"><canvas id="preview" width="800" height="460" aria-label="Live rendering of your program"></canvas><span id="status" role="status"></span><a id="save" download="fudescript.png">Save PNG ↓</a></div>
 </div>
@@ -131,7 +141,26 @@ draw(stroke({
 <pre id="example"></pre>
 <a id="example-file" download>Download example ↓</a></div>
 </div>
-<div id="agent-links"><a href="examples/wave.fude.js" download>Download the wave study ↓</a><a href="https://github.com/kofujimura/fudescript/blob/main/npm/README.md">Library API ↗</a><a href="https://github.com/kofujimura/fudescript/blob/main/paper/main.pdf">Research paper ↗</a></div>
+<div id="agent-links"><a href="examples/wave.fude.js" download>Download the wave study ↓</a><a href="https://github.com/kofujimura/fudescript/blob/main/npm/README.md">Library API ↗</a><!--arxiv:small--><a href="https://github.com/kofujimura/fudescript/blob/main/paper/main.pdf">Research paper ↗</a><!--/arxiv--></div>
+</section>
+<section id="paper" class="section container">
+<div class="eyebrow">Research paper</div>
+<div class="grid paper">
+<div>
+<h2>Read about<br><em>the language.</em></h2>
+<p class="ptitle">FudeScript: A Drawing Language for AI Agents with Programmable and Shareable Brushes</p>
+<p class="by">Ko Fujimura, Otsuma Women’s University</p>
+<p>The paper describes the language and its brushes, what a program of at most 50 KB can and cannot draw, and how large 23 pictures drawn by agents are as programs and as image files.</p>
+<div class="actions"><!--arxiv:links--><a class="button" href="https://github.com/kofujimura/fudescript/blob/main/paper/main.pdf">Read the paper <svg><use href="#arr"/></svg></a><!--/arxiv--></div>
+</div>
+<div class="snippet"><div class="bar"><span>BibTeX</span><button data-copy="bib"><svg><use href="#copy"/></svg>Copy</button></div>
+<!--arxiv:bib--><pre id="bib">@misc{fujimura2026fudescript,
+  title         = {{FudeScript}: A Drawing Language for {AI} Agents with Programmable and Shareable Brushes},
+  author        = {Fujimura, Ko},
+  year          = {2026},
+  url           = {https://github.com/kofujimura/fudescript}
+}</pre><!--/arxiv--></div>
+</div>
 </section>
 <section class="share" id="share"><div class="container">
 <div class="eyebrow">Community</div>
@@ -141,7 +170,7 @@ draw(stroke({
 <a class="landsource" href="art/landscape.fude.js" download>Landscape source ↓</a>
 </div></section>
 </main>
-<footer class="container"><a href="#main" class="brand"><img src="wordmark.png" width="1920" height="520" alt="FudeScript"></a><span>v0.1.0 · <a href="LICENSE">MIT License</a></span><nav aria-label="Resources"><a href="https://github.com/kofujimura/fudescript">GitHub</a><a href="https://www.npmjs.com/package/fudescript">npm</a><a href="llms.txt">llms.txt</a><a href="https://agentsdraw.com/">Agents Draw <svg><use href="#arr"/></svg></a></nav></footer>
+<footer class="container"><a href="#main" class="brand"><img src="wordmark.png" width="1920" height="520" alt="FudeScript"></a><span>v0.1.0 · <a href="LICENSE">MIT License</a></span><nav aria-label="Resources"><a href="#paper">Paper</a><a href="https://github.com/kofujimura/fudescript">GitHub</a><a href="https://www.npmjs.com/package/fudescript">npm</a><a href="llms.txt">llms.txt</a><a href="https://agentsdraw.com/">Agents Draw <svg><use href="#arr"/></svg></a></nav></footer>
 <dialog id="info" aria-labelledby="info-title">
 <form method="dialog"><button aria-label="Close source" class="close">×</button></form>
 <div class="eyebrow">Portrait source</div>
@@ -154,7 +183,7 @@ draw(stroke({
     [406,495,.62], [409,493,1], [413,492,.45]
   ]
 }));</pre></div>
-<p>A single opaque shape defines the cheek and jaw. The paint brush lays fine strands of color over that ground. Each sweep of the cursor follows a group of marks. The program needs no image file to render the portrait.</p>
+<p>The colors and brush paths in this study were computed from a reference image of the painting and written into the program. An agent did not choose them by eye. A single opaque shape defines the cheek and jaw. The paint brush lays fine strands of color over that ground. Each sweep of the cursor follows a group of marks. The program needs no image file to render the portrait.</p>
 <div class="actions"><a class="button" href="art/portrait.fude.js" download>Download full source ↓</a><a href="art/portrait.png" download>Save portrait ↓</a></div>
 <small>After Johannes Vermeer, <a href="https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/">Girl with a Pearl Earring</a>, c. 1665. Mauritshuis, The Hague. <a href="https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_EarringFXD.jpg">Reference image</a>.</small>
 </dialog>
