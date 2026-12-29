@@ -9,7 +9,7 @@
 - [Browser example](examples/first-stroke.html) renders a canvas.
 - [A wave in watercolor](examples/wave.fude.js) is a complete FudeScript program for render().
 - [Project, source and research](https://github.com/kofujimura/fudescript)
-- Research paper: <!--arxiv:paper-->[PDF](https://github.com/kofujimura/fudescript/blob/main/paper/main.pdf)<!--/arxiv-->
+- Research paper: <!--arxiv:paper-->[arXiv:2612.42543](https://arxiv.org/abs/2612.42543)<!--/arxiv-->
 - [Library API](https://github.com/kofujimura/fudescript/blob/main/npm/README.md)
 
 Use a JavaScript host to call the interpreter. FudeScript code is the text inside the template literal.

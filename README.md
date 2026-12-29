@@ -4,7 +4,7 @@ A small drawing language for AI agents, in which a brush is itself a short progr
 
 **See it draw and try it in your browser: https://fudescript.agentsdraw.com/**
 
-Paper: <!--arxiv:paper-->[PDF](https://github.com/kofujimura/fudescript/blob/main/paper/main.pdf)<!--/arxiv-->
+Paper: <!--arxiv:paper-->[arXiv:2612.42543](https://arxiv.org/abs/2612.42543)<!--/arxiv-->
 
 To use it in a web page or Node.js, see [`npm/`](npm/README.md) or https://www.npmjs.com/package/fudescript.
 
@@ -52,7 +52,10 @@ python3 paper/photograph/check.py   # the photograph redrawn (Section 4.2)
   title         = {{FudeScript}: A Drawing Language for {AI} Agents with Programmable and Shareable Brushes},
   author        = {Fujimura, Ko},
   year          = {2026},
-  url           = {https://github.com/kofujimura/fudescript}
+  eprint        = {2612.42543},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.42543}
 }
 ```
 <!--/arxiv-->
